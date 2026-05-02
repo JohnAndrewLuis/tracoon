@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import {
   View, Text, TextInput, TouchableOpacity, StyleSheet,
   KeyboardAvoidingView, Platform, ScrollView, ActivityIndicator,
+  Animated, Dimensions,
 } from 'react-native';
 import { Link } from 'expo-router';
 import { useForm, Controller } from 'react-hook-form';
@@ -10,12 +11,56 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useAuthStore } from '@/stores/auth-store';
 import { loginSchema, type LoginFormData } from '@/schemas/auth';
-import { colors, spacing, radius, fontSize, fontWeight } from '@/theme';
+import { colors, spacing, radius, fontSize, fontWeight, shadow } from '@/theme';
+
+const { width } = Dimensions.get('window');
 
 export default function LoginScreen() {
   const { login, isLoading } = useAuthStore();
   const [error, setError] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+  const [emailFocused, setEmailFocused] = useState(false);
+  const [passwordFocused, setPasswordFocused] = useState(false);
+
+  // Animations
+  const fadeAnim = useRef(new Animated.Value(0)).current;
+  const slideAnim = useRef(new Animated.Value(30)).current;
+  const logoScale = useRef(new Animated.Value(0.5)).current;
+  const cardSlide = useRef(new Animated.Value(50)).current;
+  const cardFade = useRef(new Animated.Value(0)).current;
+
+  useEffect(() => {
+    Animated.parallel([
+      Animated.spring(logoScale, {
+        toValue: 1,
+        friction: 6,
+        tension: 40,
+        useNativeDriver: true,
+      }),
+      Animated.timing(fadeAnim, {
+        toValue: 1,
+        duration: 600,
+        useNativeDriver: true,
+      }),
+      Animated.timing(slideAnim, {
+        toValue: 0,
+        duration: 600,
+        useNativeDriver: true,
+      }),
+      Animated.timing(cardSlide, {
+        toValue: 0,
+        duration: 700,
+        delay: 200,
+        useNativeDriver: true,
+      }),
+      Animated.timing(cardFade, {
+        toValue: 1,
+        duration: 700,
+        delay: 200,
+        useNativeDriver: true,
+      }),
+    ]).start();
+  }, []);
 
   const { control, handleSubmit, formState: { errors } } = useForm<LoginFormData>({
     resolver: zodResolver(loginSchema),
@@ -55,18 +100,44 @@ export default function LoginScreen() {
         <ScrollView
           contentContainerStyle={styles.scroll}
           keyboardShouldPersistTaps="handled"
+          showsVerticalScrollIndicator={false}
         >
-          {/* Header */}
-          <View style={styles.header}>
-            <View style={styles.logoContainer}>
-              <Ionicons name="home" size={40} color={colors.primary} />
-            </View>
-            <Text style={styles.title}>Welcome back</Text>
-            <Text style={styles.subtitle}>Sign in to your Traccoon account</Text>
+          {/* Decorative top bar */}
+          <View style={styles.topDecor}>
+            <View style={styles.decorLine} />
           </View>
 
-          {/* Form */}
-          <View style={styles.form}>
+          {/* Header */}
+          <Animated.View style={[
+            styles.header,
+            {
+              opacity: fadeAnim,
+              transform: [{ translateY: slideAnim }],
+            },
+          ]}>
+            <Animated.View style={[
+              styles.logoContainer,
+              { transform: [{ scale: logoScale }] },
+            ]}>
+              <View style={styles.logoInner}>
+                <Ionicons name="home" size={32} color={colors.white} />
+              </View>
+            </Animated.View>
+            <Text style={styles.brand}>Traccoon</Text>
+            <Text style={styles.title}>Welcome back</Text>
+            <Text style={styles.subtitle}>
+              Sign in to manage your expenses
+            </Text>
+          </Animated.View>
+
+          {/* Form Card */}
+          <Animated.View style={[
+            styles.card,
+            {
+              opacity: cardFade,
+              transform: [{ translateY: cardSlide }],
+            },
+          ]}>
             {error ? (
               <View style={styles.errorBox}>
                 <Ionicons name="alert-circle" size={18} color={colors.danger} />
@@ -76,28 +147,44 @@ export default function LoginScreen() {
 
             {/* Email */}
             <View style={styles.inputGroup}>
-              <Text style={styles.label}>Email</Text>
+              <Text style={styles.label}>Email address</Text>
               <Controller
                 control={control}
                 name="email"
                 render={({ field: { onChange, onBlur, value } }) => (
-                  <View style={[styles.inputWrapper, errors.email && styles.inputError]}>
-                    <Ionicons name="mail-outline" size={20} color={colors.textMuted} />
+                  <View style={[
+                    styles.inputWrapper,
+                    emailFocused && styles.inputFocused,
+                    errors.email && styles.inputError,
+                  ]}>
+                    <View style={styles.iconContainer}>
+                      <Ionicons
+                        name="mail-outline"
+                        size={18}
+                        color={emailFocused ? colors.primary : colors.textMuted}
+                      />
+                    </View>
                     <TextInput
                       style={styles.input}
                       placeholder="you@email.com"
-                      placeholderTextColor={colors.textMuted}
+                      placeholderTextColor={colors.borderLight}
                       keyboardType="email-address"
                       autoCapitalize="none"
                       autoCorrect={false}
                       value={value}
                       onChangeText={onChange}
-                      onBlur={onBlur}
+                      onBlur={() => { onBlur(); setEmailFocused(false); }}
+                      onFocus={() => setEmailFocused(true)}
                     />
                   </View>
                 )}
               />
-              {errors.email && <Text style={styles.fieldError}>{errors.email.message}</Text>}
+              {errors.email && (
+                <View style={styles.fieldErrorRow}>
+                  <Ionicons name="warning-outline" size={12} color={colors.danger} />
+                  <Text style={styles.fieldError}>{errors.email.message}</Text>
+                </View>
+              )}
             </View>
 
             {/* Password */}
@@ -107,29 +194,54 @@ export default function LoginScreen() {
                 control={control}
                 name="password"
                 render={({ field: { onChange, onBlur, value } }) => (
-                  <View style={[styles.inputWrapper, errors.password && styles.inputError]}>
-                    <Ionicons name="lock-closed-outline" size={20} color={colors.textMuted} />
+                  <View style={[
+                    styles.inputWrapper,
+                    passwordFocused && styles.inputFocused,
+                    errors.password && styles.inputError,
+                  ]}>
+                    <View style={styles.iconContainer}>
+                      <Ionicons
+                        name="lock-closed-outline"
+                        size={18}
+                        color={passwordFocused ? colors.primary : colors.textMuted}
+                      />
+                    </View>
                     <TextInput
                       style={styles.input}
                       placeholder="••••••••"
-                      placeholderTextColor={colors.textMuted}
+                      placeholderTextColor={colors.borderLight}
                       secureTextEntry={!showPassword}
                       value={value}
                       onChangeText={onChange}
-                      onBlur={onBlur}
+                      onBlur={() => { onBlur(); setPasswordFocused(false); }}
+                      onFocus={() => setPasswordFocused(true)}
                     />
-                    <TouchableOpacity onPress={() => setShowPassword(!showPassword)}>
+                    <TouchableOpacity
+                      onPress={() => setShowPassword(!showPassword)}
+                      style={styles.eyeButton}
+                      hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+                    >
                       <Ionicons
                         name={showPassword ? 'eye-off-outline' : 'eye-outline'}
-                        size={20}
+                        size={18}
                         color={colors.textMuted}
                       />
                     </TouchableOpacity>
                   </View>
                 )}
               />
-              {errors.password && <Text style={styles.fieldError}>{errors.password.message}</Text>}
+              {errors.password && (
+                <View style={styles.fieldErrorRow}>
+                  <Ionicons name="warning-outline" size={12} color={colors.danger} />
+                  <Text style={styles.fieldError}>{errors.password.message}</Text>
+                </View>
+              )}
             </View>
+
+            {/* Forgot Password */}
+            <TouchableOpacity style={styles.forgotRow} activeOpacity={0.6}>
+              <Text style={styles.forgotText}>Forgot password?</Text>
+            </TouchableOpacity>
 
             {/* Submit */}
             <TouchableOpacity
@@ -141,19 +253,36 @@ export default function LoginScreen() {
               {isLoading ? (
                 <ActivityIndicator color={colors.white} />
               ) : (
-                <Text style={styles.buttonText}>Sign In</Text>
+                <View style={styles.buttonContent}>
+                  <Text style={styles.buttonText}>Sign In</Text>
+                  <Ionicons name="arrow-forward" size={18} color={colors.white} />
+                </View>
               )}
             </TouchableOpacity>
-          </View>
+
+            {/* Divider */}
+            <View style={styles.divider}>
+              <View style={styles.dividerLine} />
+              <Text style={styles.dividerText}>or</Text>
+              <View style={styles.dividerLine} />
+            </View>
+
+            {/* Register link as secondary button */}
+            <Link href="/(auth)/register" asChild>
+              <TouchableOpacity style={styles.secondaryButton} activeOpacity={0.7}>
+                <Text style={styles.secondaryButtonText}>Create an account</Text>
+              </TouchableOpacity>
+            </Link>
+          </Animated.View>
 
           {/* Footer */}
           <View style={styles.footer}>
-            <Text style={styles.footerText}>Don't have an account?</Text>
-            <Link href="/(auth)/register" asChild>
-              <TouchableOpacity>
-                <Text style={styles.footerLink}> Create one</Text>
-              </TouchableOpacity>
-            </Link>
+            <Text style={styles.footerText}>
+              By signing in, you agree to our{' '}
+              <Text style={styles.footerLink}>Terms</Text>
+              {' '}&{' '}
+              <Text style={styles.footerLink}>Privacy Policy</Text>
+            </Text>
           </View>
         </ScrollView>
       </KeyboardAvoidingView>
@@ -162,54 +291,230 @@ export default function LoginScreen() {
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: colors.background },
+  safe: {
+    flex: 1,
+    backgroundColor: colors.background,
+  },
   flex: { flex: 1 },
-  scroll: { flexGrow: 1, justifyContent: 'center', padding: spacing.lg },
-  header: { alignItems: 'center', marginBottom: spacing.xl },
+  scroll: {
+    flexGrow: 1,
+    justifyContent: 'center',
+    paddingHorizontal: spacing.lg,
+    paddingBottom: spacing.xl,
+  },
+
+  // Decorative elements
+  topDecor: {
+    alignItems: 'center',
+    marginBottom: spacing.md,
+  },
+  decorLine: {
+    width: 40,
+    height: 4,
+    borderRadius: 2,
+    backgroundColor: colors.borderLight,
+    opacity: 0.6,
+  },
+
+  // Header
+  header: {
+    alignItems: 'center',
+    marginBottom: spacing.xl,
+  },
   logoContainer: {
-    width: 80, height: 80, borderRadius: radius.xl,
-    backgroundColor: colors.surface, justifyContent: 'center',
-    alignItems: 'center', marginBottom: spacing.md,
+    marginBottom: spacing.md,
+  },
+  logoInner: {
+    width: 72,
+    height: 72,
+    borderRadius: 20,
+    backgroundColor: colors.secondary,
+    justifyContent: 'center',
+    alignItems: 'center',
+    ...shadow.md,
+  },
+  brand: {
+    fontSize: 16,
+    fontWeight: fontWeight.semibold,
+    color: colors.textMuted,
+    letterSpacing: 2,
+    textTransform: 'uppercase',
+    marginBottom: spacing.sm,
   },
   title: {
-    fontSize: fontSize.xxl, fontWeight: fontWeight.bold,
-    color: colors.textPrimary, marginBottom: spacing.xs,
+    fontSize: 28,
+    fontWeight: fontWeight.bold,
+    color: colors.tertiary,
+    marginBottom: spacing.xs,
   },
-  subtitle: { fontSize: fontSize.md, color: colors.textSecondary },
-  form: { gap: spacing.md },
-  inputGroup: { gap: spacing.xs },
+  subtitle: {
+    fontSize: fontSize.md,
+    color: colors.textSecondary,
+    textAlign: 'center',
+  },
+
+  // Card
+  card: {
+    backgroundColor: colors.surface,
+    borderRadius: 20,
+    padding: spacing.lg,
+    gap: spacing.md,
+    ...shadow.md,
+    borderWidth: 1,
+    borderColor: colors.borderLight,
+  },
+
+  // Error
+  errorBox: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
+    backgroundColor: 'rgba(192,57,43,0.08)',
+    borderRadius: radius.md,
+    padding: spacing.md,
+    borderWidth: 1,
+    borderColor: 'rgba(192,57,43,0.2)',
+  },
+  errorText: {
+    flex: 1,
+    fontSize: fontSize.sm,
+    color: colors.danger,
+    lineHeight: 18,
+  },
+
+  // Input
+  inputGroup: { gap: 6 },
   label: {
-    fontSize: fontSize.sm, fontWeight: fontWeight.medium,
-    color: colors.textSecondary, marginLeft: spacing.xs,
+    fontSize: fontSize.sm,
+    fontWeight: fontWeight.medium,
+    color: colors.textPrimary,
+    marginLeft: 2,
   },
   inputWrapper: {
-    flexDirection: 'row', alignItems: 'center', gap: spacing.sm,
-    backgroundColor: colors.surface, borderRadius: radius.md,
-    borderWidth: 1, borderColor: colors.borderLight,
-    paddingHorizontal: spacing.md, paddingVertical: Platform.OS === 'ios' ? spacing.md : spacing.sm,
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: colors.background,
+    borderRadius: radius.md,
+    borderWidth: 1.5,
+    borderColor: colors.borderLight,
+    paddingHorizontal: spacing.sm,
+    paddingVertical: Platform.OS === 'ios' ? 14 : 10,
   },
-  inputError: { borderColor: colors.danger },
-  input: { flex: 1, fontSize: fontSize.md, color: colors.textPrimary },
-  fieldError: { fontSize: fontSize.xs, color: colors.danger, marginLeft: spacing.xs },
-  errorBox: {
-    flexDirection: 'row', alignItems: 'center', gap: spacing.sm,
-    backgroundColor: 'rgba(255,107,107,0.1)', borderRadius: radius.md,
-    padding: spacing.md, borderWidth: 1, borderColor: 'rgba(255,107,107,0.3)',
+  inputFocused: {
+    borderColor: colors.primary300,
+    backgroundColor: colors.surfaceElevated,
+    ...shadow.sm,
   },
-  errorText: { flex: 1, fontSize: fontSize.sm, color: colors.danger },
+  inputError: {
+    borderColor: colors.danger,
+  },
+  iconContainer: {
+    width: 32,
+    height: 32,
+    borderRadius: 8,
+    backgroundColor: colors.surfaceElevated,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginRight: spacing.sm,
+  },
+  input: {
+    flex: 1,
+    fontSize: fontSize.md,
+    color: colors.textPrimary,
+    paddingVertical: 0,
+  },
+  eyeButton: {
+    padding: spacing.xs,
+  },
+  fieldErrorRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    marginLeft: 2,
+  },
+  fieldError: {
+    fontSize: fontSize.xs,
+    color: colors.danger,
+  },
+
+  // Forgot password
+  forgotRow: {
+    alignSelf: 'flex-end',
+    marginTop: -4,
+  },
+  forgotText: {
+    fontSize: fontSize.sm,
+    color: colors.primary,
+    fontWeight: fontWeight.medium,
+  },
+
+  // Primary button
   button: {
-    backgroundColor: colors.primary, borderRadius: radius.md,
-    paddingVertical: spacing.md, alignItems: 'center',
-    marginTop: spacing.sm,
+    backgroundColor: colors.primary,
+    borderRadius: radius.md,
+    paddingVertical: 15,
+    alignItems: 'center',
+    marginTop: spacing.xs,
+    ...shadow.sm,
   },
   buttonDisabled: { opacity: 0.6 },
+  buttonContent: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
+  },
   buttonText: {
-    fontSize: fontSize.lg, fontWeight: fontWeight.semibold, color: colors.white,
+    fontSize: fontSize.lg,
+    fontWeight: fontWeight.semibold,
+    color: colors.white,
   },
+
+  // Divider
+  divider: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.md,
+  },
+  dividerLine: {
+    flex: 1,
+    height: 1,
+    backgroundColor: colors.borderLight,
+  },
+  dividerText: {
+    fontSize: fontSize.sm,
+    color: colors.textMuted,
+    fontWeight: fontWeight.medium,
+  },
+
+  // Secondary button
+  secondaryButton: {
+    borderRadius: radius.md,
+    paddingVertical: 14,
+    alignItems: 'center',
+    borderWidth: 1.5,
+    borderColor: colors.borderLight,
+    backgroundColor: colors.background,
+  },
+  secondaryButtonText: {
+    fontSize: fontSize.md,
+    fontWeight: fontWeight.semibold,
+    color: colors.tertiary,
+  },
+
+  // Footer
   footer: {
-    flexDirection: 'row', justifyContent: 'center',
+    alignItems: 'center',
     marginTop: spacing.xl,
+    paddingHorizontal: spacing.md,
   },
-  footerText: { fontSize: fontSize.sm, color: colors.textSecondary },
-  footerLink: { fontSize: fontSize.sm, color: colors.primary, fontWeight: fontWeight.semibold },
+  footerText: {
+    fontSize: fontSize.xs,
+    color: colors.textMuted,
+    textAlign: 'center',
+    lineHeight: 18,
+  },
+  footerLink: {
+    color: colors.secondary,
+    fontWeight: fontWeight.medium,
+  },
 });

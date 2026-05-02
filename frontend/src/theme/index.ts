@@ -1,35 +1,35 @@
-/** Traccoon Design Tokens — Akaroa / Mine Shaft palette (contrast-fixed) */
+/** Traccoon Design Tokens — Deep Espresso / Warm Brown palette */
 
 export const colors = {
-  // ── Primary scale (Akaroa — warm tan/beige) ──
-  primary50: '#F5F0E8',
-  primary100: '#EAE0D2',
-  primary200: '#DDD0B8',
-  primary300: '#D7C9AE',   // Akaroa
-  primary400: '#CDBFA0',
-  primary500: '#C4B090',
-  primary600: '#B8A07C',
-  primary700: '#A89068',
-  primary800: '#947A50',
-  primary: '#D7C9AE',
-  primaryLight: '#EAE0D2',
-  primaryDark: '#C4B090',
+  // ── Primary scale (Deep Espresso Brown) ──
+  primary50: '#F0EBE6',
+  primary100: '#D9CFC4',
+  primary200: '#BFA98F',
+  primary300: '#9C7B5C',
+  primary400: '#7D5A3B',
+  primary500: '#5C3D2E',
+  primary600: '#4E3326',
+  primary700: '#3E281E',
+  primary800: '#2E1E16',
+  primary: '#5C3D2E',
+  primaryLight: '#7D5A3B',
+  primaryDark: '#3E281E',
 
-  // ── Secondary scale (Barley Corn — warm brown) ──
-  secondary50: '#F2EBE0',
-  secondary100: '#E0CDB0',
-  secondary200: '#CEAF80',
-  secondary300: '#BE9668',
-  secondary400: '#B08050',
-  secondary500: '#A68763',
-  secondary600: '#8A6E4E',
-  secondary700: '#705638',
-  secondary800: '#584028',
-  secondary: '#A68763',
-  secondaryLight: '#BE9668',
-  secondaryDark: '#8A6E4E',
+  // ── Secondary scale (Rich Warm Brown) ──
+  secondary50: '#EDE6DC',
+  secondary100: '#D4C4A8',
+  secondary200: '#B99E72',
+  secondary300: '#A07E4F',
+  secondary400: '#8B6A3E',
+  secondary500: '#755430',
+  secondary600: '#604326',
+  secondary700: '#4A331D',
+  secondary800: '#362514',
+  secondary: '#755430',
+  secondaryLight: '#A07E4F',
+  secondaryDark: '#604326',
 
-  // ── Tertiary scale (Mine Shaft — dark charcoal) ──
+  // ── Tertiary scale (Charcoal) ──
   tertiary50: '#6B6B6B',
   tertiary100: '#5A5A5A',
   tertiary200: '#4A4A4A',
@@ -44,55 +44,52 @@ export const colors = {
   tertiaryDark: '#1A1A1A',
 
   // ── Neutral ──
-  neutral: '#F5F0E8',       // lightest warm white — text on dark surfaces
+  neutral: '#FAF7F2',
 
   // ── Semantic aliases ──
-  accent: '#A68763',
-  accentLight: '#C4A882',
-  accentDark: '#8A6E4E',
+  accent: '#8B6A3E',
+  accentLight: '#A07E4F',
+  accentDark: '#604326',
 
   // ── Backgrounds ──
-  // KEY FIX: page bg is the lightest value so cards can sit above it visibly
-  background: '#F5F0E8',       // lightest warm white — page bg
-  surface: '#FFFFFF',          // pure white — cards float clearly above bg
-  surfaceElevated: '#EAE0D2',  // White Rock — inputs, inner sections
-  surfaceDark: '#2D2D2D',      // Mine Shaft — inverted/dark cards
+  background: '#FAF7F2',       // warm off-white — page bg
+  surface: '#FFFFFF',          // pure white — cards
+  surfaceElevated: '#F0EBE6',  // warm tinted — inputs, inner sections
+  surfaceDark: '#2E1E16',      // deepest brown — inverted cards
 
   // ── Borders ──
-  // KEY FIX: borderLight must be darker than surface so it's actually visible
-  border: '#C4B090',           // Akaroa dark — strong borders
-  borderLight: '#DDD0B8',      // primary200 — subtle dividers (visible on white)
+  border: '#BFA98F',           // warm mid-brown — strong borders
+  borderLight: '#D9CFC4',      // warm light — subtle dividers
 
   // ── Text ──
-  // KEY FIX: textMuted needs to be dark enough to read on both bg and surface
-  textPrimary: '#2D2D2D',      // Mine Shaft — headings, body
-  textSecondary: '#705638',    // secondary700 — secondary labels (darker brown)
-  textMuted: '#8A6E4E',        // secondary600 — placeholders, captions
-  textInverse: '#F5F0E8',      // lightest warm — text on dark surfaces
-  textOnDark: '#F5F0E8',
+  textPrimary: '#2E1E16',      // deepest brown — headings, body
+  textSecondary: '#604326',    // secondary600 — labels
+  textMuted: '#8B6A3E',        // warm muted brown — placeholders
+  textInverse: '#FAF7F2',      // lightest warm — text on dark
+  textOnDark: '#FAF7F2',
 
   // ── Button variants ──
-  btnPrimary: '#2D2D2D',
-  btnPrimaryText: '#F5F0E8',
-  btnSecondary: '#EAE0D2',
-  btnSecondaryText: '#2D2D2D',
-  btnInverted: '#2D2D2D',
-  btnInvertedText: '#F5F0E8',
+  btnPrimary: '#5C3D2E',
+  btnPrimaryText: '#FAF7F2',
+  btnSecondary: '#F0EBE6',
+  btnSecondaryText: '#5C3D2E',
+  btnInverted: '#2E1E16',
+  btnInvertedText: '#FAF7F2',
   btnOutlined: 'transparent',
-  btnOutlinedBorder: '#2D2D2D',
-  btnOutlinedText: '#2D2D2D',
+  btnOutlinedBorder: '#5C3D2E',
+  btnOutlinedText: '#5C3D2E',
 
   // ── Semantic states ──
-  success: '#00895E',   // darkened for contrast on light bg
-  warning: '#C98A00',   // darkened amber (original was too light)
-  danger: '#C0392B',    // cleaner red
-  info: '#2980B9',      // darkened blue
+  success: '#00895E',
+  warning: '#C98A00',
+  danger: '#C0392B',
+  info: '#2980B9',
 
   // ── Misc ──
   white: '#FFFFFF',
   black: '#000000',
   transparent: 'transparent',
-  overlay: 'rgba(45, 45, 45, 0.6)',
+  overlay: 'rgba(46, 30, 22, 0.65)',
 } as const;
 
 // ── Spacing ──
