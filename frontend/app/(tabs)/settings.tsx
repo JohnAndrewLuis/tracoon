@@ -9,6 +9,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useAuthStore } from '@/stores/auth-store';
 import { useHouseholdStore } from '@/stores/household-store';
 import { useCurrencyStore, CURRENCIES, type Currency } from '@/stores/currency-store';
+import { useThemeStore, themeColors, type ThemeType } from '@/stores/theme-store';
 import { categoriesApi } from '@/api/categories';
 import type { Category, CategoryType } from '@/types';
 import { colors, spacing, radius, fontSize, fontWeight } from '@/theme';
@@ -63,11 +64,13 @@ export default function SettingsScreen() {
   const { user, logout } = useAuthStore();
   const household = useHouseholdStore((s) => s.currentHousehold);
   const { currency, setCurrency, loadCurrency } = useCurrencyStore();
+  const { theme, setTheme } = useThemeStore();
   const queryClient = useQueryClient();
 
   const [showCategories, setShowCategories] = useState(false);
   const [showCatForm, setShowCatForm] = useState(false);
   const [showCurrency, setShowCurrency] = useState(false);
+  const [showTheme, setShowTheme] = useState(false);
   const [currencySearch, setCurrencySearch] = useState('');
   const [editingCat, setEditingCat] = useState<Category | null>(null);
   const [form, setForm] = useState(emptyForm);
@@ -222,6 +225,12 @@ export default function SettingsScreen() {
             label="Currency"
             value={`${currency.flag} ${currency.code} (${currency.symbol})`}
             onPress={() => { setCurrencySearch(''); setShowCurrency(true); }}
+          />
+          <SettingsItem
+            icon="palette-outline"
+            label="Theme"
+            value={themeColors[theme as ThemeType].name}
+            onPress={() => setShowTheme(true)}
           />
         </View>
 
@@ -446,6 +455,41 @@ export default function SettingsScreen() {
               );
             }}
           />
+        </SafeAreaView>
+      </Modal>
+
+      {/* ══════ Theme Selector Modal ══════ */}
+      <Modal visible={showTheme} animationType="slide" onRequestClose={() => setShowTheme(false)}>
+        <SafeAreaView style={styles.safe} edges={['top']}>
+          <View style={styles.catHeader}>
+            <TouchableOpacity onPress={() => setShowTheme(false)}>
+              <Ionicons name="arrow-back" size={24} color={colors.textPrimary} />
+            </TouchableOpacity>
+            <Text style={styles.catHeaderTitle}>Choose Theme</Text>
+            <View style={{ width: 36 }} />
+          </View>
+          <ScrollView contentContainerStyle={{ paddingHorizontal: spacing.md, paddingVertical: spacing.lg, paddingBottom: spacing.xxl }}>
+            {(Object.entries(themeColors) as Array<[ThemeType, typeof themeColors.mocha]>).map(([key, themeConfig]) => {
+              const isActive = theme === key;
+              return (
+                <TouchableOpacity
+                  key={key}
+                  style={[styles.themeOption, isActive && styles.themeOptionActive]}
+                  onPress={() => { setTheme(key); setShowTheme(false); }}
+                  activeOpacity={0.7}
+                >
+                  <View style={styles.themePreview}>
+                    <View style={[styles.themePreviewBg, { backgroundColor: themeConfig.primary500 }]} />
+                    <View style={[styles.themePreviewCard, { backgroundColor: themeConfig.primary50 }]} />
+                  </View>
+                  <View style={styles.themeInfo}>
+                    <Text style={styles.themeName}>{themeConfig.name}</Text>
+                    {isActive && <Ionicons name="checkmark-circle" size={22} color={colors.primary} />}
+                  </View>
+                </TouchableOpacity>
+              );
+            })}
+          </ScrollView>
         </SafeAreaView>
       </Modal>
     </SafeAreaView>

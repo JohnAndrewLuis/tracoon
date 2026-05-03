@@ -293,7 +293,7 @@ export default function LoginScreen() {
 const styles = StyleSheet.create({
   safe: {
     flex: 1,
-    backgroundColor: colors.background,
+    backgroundColor: colors.primary500,
   },
   flex: { flex: 1 },
   scroll: {
@@ -313,7 +313,7 @@ const styles = StyleSheet.create({
     height: 4,
     borderRadius: 2,
     backgroundColor: colors.borderLight,
-    opacity: 0.6,
+    opacity: 0.8,
   },
 
   // Header
@@ -328,15 +328,17 @@ const styles = StyleSheet.create({
     width: 72,
     height: 72,
     borderRadius: 20,
-    backgroundColor: colors.secondary,
+    backgroundColor: colors.primary700,
     justifyContent: 'center',
     alignItems: 'center',
+    borderWidth: 2,
+    borderColor: colors.borderLight,
     ...shadow.md,
   },
   brand: {
     fontSize: 16,
     fontWeight: fontWeight.semibold,
-    color: colors.textMuted,
+    color: colors.borderLight,
     letterSpacing: 2,
     textTransform: 'uppercase',
     marginBottom: spacing.sm,
@@ -344,24 +346,24 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 28,
     fontWeight: fontWeight.bold,
-    color: colors.tertiary,
+    color: colors.textInverse,
     marginBottom: spacing.xs,
   },
   subtitle: {
     fontSize: fontSize.md,
-    color: colors.textSecondary,
+    color: colors.borderLight,
     textAlign: 'center',
   },
 
   // Card
   card: {
-    backgroundColor: colors.surface,
+    backgroundColor: colors.primary50,
     borderRadius: 20,
     padding: spacing.lg,
     gap: spacing.md,
     ...shadow.md,
-    borderWidth: 1,
-    borderColor: colors.borderLight,
+    borderWidth: 2,
+    borderColor: colors.primary200,
   },
 
   // Error
@@ -369,16 +371,16 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.sm,
-    backgroundColor: 'rgba(192,57,43,0.08)',
+    backgroundColor: 'rgba(192,57,43,0.15)',
     borderRadius: radius.md,
     padding: spacing.md,
-    borderWidth: 1,
-    borderColor: 'rgba(192,57,43,0.2)',
+    borderWidth: 1.5,
+    borderColor: colors.danger,
   },
   errorText: {
     flex: 1,
     fontSize: fontSize.sm,
-    color: colors.danger,
+    color: '#FF7B6F',
     lineHeight: 18,
   },
 
@@ -450,7 +452,7 @@ const styles = StyleSheet.create({
 
   // Primary button
   button: {
-    backgroundColor: colors.primary,
+    backgroundColor: colors.primary400,
     borderRadius: radius.md,
     paddingVertical: 15,
     alignItems: 'center',
@@ -466,7 +468,7 @@ const styles = StyleSheet.create({
   buttonText: {
     fontSize: fontSize.lg,
     fontWeight: fontWeight.semibold,
-    color: colors.white,
+    color: colors.textInverse,
   },
 
   // Divider
@@ -509,7 +511,7 @@ const styles = StyleSheet.create({
   },
   footerText: {
     fontSize: fontSize.xs,
-    color: colors.textMuted,
+    color: colors.borderLight,
     textAlign: 'center',
     lineHeight: 18,
   },

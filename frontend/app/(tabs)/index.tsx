@@ -682,7 +682,7 @@ export default function HomeScreen() {
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: colors.background },
+  safe: { flex: 1, backgroundColor: colors.primary500 },
   scroll: { flex: 1 },
   scrollContent: { paddingBottom: 120 },
 
@@ -692,26 +692,28 @@ const styles = StyleSheet.create({
     paddingTop: spacing.sm, paddingBottom: spacing.xs,
   },
   headerLeft: { gap: 2, flex: 1 },
-  greetingName: { fontSize: fontSize.xl, fontWeight: fontWeight.bold, color: colors.tertiary },
-  householdLabel: { fontSize: fontSize.sm, color: colors.textSecondary },
+  greetingName: { fontSize: fontSize.xl, fontWeight: fontWeight.bold, color: colors.textInverse },
+  householdLabel: { fontSize: fontSize.sm, color: colors.borderLight },
   headerActions: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   headerIconBtn: {
     width: 38, height: 38, borderRadius: radius.full,
-    backgroundColor: colors.surface, justifyContent: 'center', alignItems: 'center',
-    borderWidth: 1, borderColor: colors.borderLight,
+    backgroundColor: 'transparent', justifyContent: 'center', alignItems: 'center',
+    borderWidth: 2, borderColor: colors.borderLight,
   },
   avatarBtn: {
     width: 40, height: 40, borderRadius: radius.full,
     backgroundColor: colors.secondary, justifyContent: 'center', alignItems: 'center',
   },
-  avatarText: { fontSize: fontSize.md, fontWeight: fontWeight.bold, color: colors.neutral },
+  avatarText: { fontSize: fontSize.md, fontWeight: fontWeight.bold, color: colors.textInverse },
 
   balanceCard: {
     marginHorizontal: spacing.md, marginTop: spacing.sm,
-    backgroundColor: colors.surface, borderRadius: radius.xl,
+    backgroundColor: colors.primary50, borderRadius: radius.xl,
     padding: spacing.lg,
-    shadowColor: colors.tertiary, shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.08, shadowRadius: 12, elevation: 4,
+    shadowColor: colors.primary800, shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.2, shadowRadius: 12, elevation: 4,
+    borderWidth: 2,
+    borderColor: colors.borderLight,
   },
   balanceCardTop: {
     flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center',
@@ -723,8 +725,8 @@ const styles = StyleSheet.create({
   },
   plusBtn: {
     width: 32, height: 32, borderRadius: radius.full,
-    backgroundColor: colors.background, justifyContent: 'center', alignItems: 'center',
-    borderWidth: 1, borderColor: colors.borderLight,
+    backgroundColor: colors.primary400, justifyContent: 'center', alignItems: 'center',
+    borderWidth: 2, borderColor: colors.borderLight,
   },
   balanceAmount: {
     fontSize: 36, fontWeight: fontWeight.bold,
@@ -732,8 +734,9 @@ const styles = StyleSheet.create({
   },
   balanceStatsRow: {
     flexDirection: 'row', alignItems: 'center',
-    backgroundColor: colors.background, borderRadius: radius.md,
+    backgroundColor: colors.primary50, borderRadius: radius.md,
     padding: spacing.md, marginTop: spacing.xs,
+    borderWidth: 1, borderColor: colors.borderLight,
   },
   balanceStat: { flex: 1, gap: 3 },
   balanceStatDivider: { width: 1, height: 32, backgroundColor: colors.borderLight, marginHorizontal: spacing.md },
@@ -744,8 +747,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center',
     paddingHorizontal: spacing.md, marginTop: spacing.lg, marginBottom: spacing.sm,
   },
-  sectionTitle: { fontSize: fontSize.lg, fontWeight: fontWeight.bold, color: colors.tertiary },
-  seeAll: { fontSize: fontSize.sm, color: colors.secondary, fontWeight: fontWeight.medium },
+  sectionTitle: { fontSize: fontSize.lg, fontWeight: fontWeight.bold, color: colors.textInverse },
+  seeAll: { fontSize: fontSize.sm, color: colors.borderLight, fontWeight: fontWeight.medium },
 
   badge: {
     backgroundColor: `${colors.danger}20`, paddingHorizontal: spacing.sm,
@@ -755,8 +758,8 @@ const styles = StyleSheet.create({
 
   alertsBanner: {
     marginHorizontal: spacing.md, marginTop: spacing.md,
-    backgroundColor: colors.surface, borderRadius: radius.lg,
-    borderWidth: 1, borderColor: colors.borderLight,
+    backgroundColor: colors.primary50, borderRadius: radius.lg,
+    borderWidth: 2, borderColor: colors.borderLight,
     overflow: 'hidden',
   },
   alertItem: {
@@ -770,8 +773,8 @@ const styles = StyleSheet.create({
   statsStrip: {
     flexDirection: 'row', alignItems: 'center',
     marginHorizontal: spacing.md, marginTop: spacing.md,
-    backgroundColor: colors.surface, borderRadius: radius.lg,
-    padding: spacing.md, borderWidth: 1, borderColor: colors.borderLight,
+    backgroundColor: colors.primary50, borderRadius: radius.lg,
+    padding: spacing.md, borderWidth: 2, borderColor: colors.borderLight,
   },
   statBox: { flex: 1, alignItems: 'center', gap: 3 },
   statBoxDivider: { width: 1, height: 36, backgroundColor: colors.borderLight },
@@ -782,8 +785,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.md, gap: spacing.sm,
   },
   budgetProgressItem: {
-    backgroundColor: colors.surface, borderRadius: radius.lg,
-    padding: spacing.md, borderWidth: 1, borderColor: colors.borderLight,
+    backgroundColor: colors.primary50, borderRadius: radius.lg,
+    padding: spacing.md, borderWidth: 2, borderColor: colors.borderLight,
     gap: spacing.xs,
   },
   budgetProgressTop: {
@@ -802,12 +805,12 @@ const styles = StyleSheet.create({
   },
   quickActionCard: {
     flex: 1, minWidth: 140, padding: spacing.md,
-    backgroundColor: colors.surface, borderRadius: radius.lg,
-    borderWidth: 1, borderColor: colors.borderLight, gap: spacing.xs,
+    backgroundColor: colors.primary50, borderRadius: radius.lg,
+    borderWidth: 2, borderColor: colors.borderLight, gap: spacing.xs,
   },
   quickActionIcon: {
     width: 36, height: 36, borderRadius: radius.md,
-    backgroundColor: colors.background, justifyContent: 'center', alignItems: 'center',
+    backgroundColor: colors.primary50, justifyContent: 'center', alignItems: 'center',
     borderWidth: 1, borderColor: colors.borderLight, marginBottom: 2,
   },
   quickActionLabel: { fontSize: fontSize.sm, fontWeight: fontWeight.semibold, color: colors.tertiary },
@@ -816,13 +819,13 @@ const styles = StyleSheet.create({
   recurringRow: { paddingHorizontal: spacing.md, gap: spacing.sm, paddingBottom: spacing.xs },
   recurringCard: {
     width: 110, padding: spacing.md, borderRadius: radius.lg,
-    backgroundColor: colors.surface, gap: spacing.xs,
-    borderWidth: 1, borderColor: colors.borderLight,
+    backgroundColor: colors.primary50, gap: spacing.xs,
+    borderWidth: 2, borderColor: colors.borderLight,
   },
   recurringCardActive: { backgroundColor: colors.secondary, borderColor: colors.secondary },
   recurringIcon: {
     width: 40, height: 40, borderRadius: radius.md,
-    backgroundColor: colors.background, justifyContent: 'center', alignItems: 'center',
+    backgroundColor: colors.primary50, justifyContent: 'center', alignItems: 'center',
     marginBottom: spacing.xs,
   },
   recurringIconActive: { backgroundColor: 'rgba(255,255,255,0.2)' },
@@ -835,12 +838,12 @@ const styles = StyleSheet.create({
   expenseList: { paddingHorizontal: spacing.md, gap: spacing.xs },
   expenseRow: {
     flexDirection: 'row', alignItems: 'center', gap: spacing.md,
-    backgroundColor: colors.surface, borderRadius: radius.lg,
-    padding: spacing.md, borderWidth: 1, borderColor: colors.borderLight,
+    backgroundColor: colors.primary50, borderRadius: radius.lg,
+    padding: spacing.md, borderWidth: 2, borderColor: colors.borderLight,
   },
   expenseIcon: {
     width: 44, height: 44, borderRadius: radius.md,
-    backgroundColor: colors.background, justifyContent: 'center', alignItems: 'center',
+    backgroundColor: colors.primary50, justifyContent: 'center', alignItems: 'center',
     borderWidth: 1, borderColor: colors.borderLight,
   },
   expenseInfo: { flex: 1, gap: 3 },
@@ -853,14 +856,14 @@ const styles = StyleSheet.create({
   emptyState: {
     alignItems: 'center', gap: spacing.sm,
     paddingVertical: spacing.xl, marginHorizontal: spacing.md,
-    backgroundColor: colors.surface, borderRadius: radius.lg,
-    borderWidth: 1, borderColor: colors.borderLight,
+    backgroundColor: colors.primary50, borderRadius: radius.lg,
+    borderWidth: 2, borderColor: colors.borderLight,
   },
   emptyText: { fontSize: fontSize.sm, color: colors.textMuted },
 
   modalOverlay: { flex: 1, justifyContent: 'flex-end', backgroundColor: colors.overlay },
   modalContent: {
-    backgroundColor: colors.surface, borderTopLeftRadius: radius.xl,
+    backgroundColor: colors.primary50, borderTopLeftRadius: radius.xl,
     borderTopRightRadius: radius.xl, padding: spacing.lg,
     paddingBottom: spacing.xxl, maxHeight: '60%',
   },
@@ -877,7 +880,7 @@ const styles = StyleSheet.create({
     color: colors.textSecondary, marginBottom: spacing.xs, marginTop: spacing.sm,
   },
   input: {
-    backgroundColor: colors.surfaceElevated, borderRadius: radius.md,
+    backgroundColor: colors.primary50, borderRadius: radius.md,
     padding: spacing.md, fontSize: fontSize.md, color: colors.textPrimary,
     borderWidth: 1, borderColor: colors.borderLight,
   },
@@ -885,15 +888,16 @@ const styles = StyleSheet.create({
 
   btnPrimary: {
     flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center',
-    gap: spacing.xs, backgroundColor: colors.tertiary, borderRadius: radius.md,
+    gap: spacing.xs, backgroundColor: colors.primary400, borderRadius: radius.md,
     paddingVertical: spacing.md,
   },
-  btnPrimaryText: { fontSize: fontSize.md, fontWeight: fontWeight.semibold, color: colors.neutral },
+  btnPrimaryText: { fontSize: fontSize.md, fontWeight: fontWeight.semibold, color: colors.textInverse },
   btnSecondary: {
     flex: 1, alignItems: 'center', justifyContent: 'center',
-    backgroundColor: colors.surfaceElevated, borderRadius: radius.md, paddingVertical: spacing.md,
+    backgroundColor: colors.primary50, borderRadius: radius.md, paddingVertical: spacing.md,
+    borderWidth: 2, borderColor: colors.borderLight,
   },
-  btnSecondaryText: { fontSize: fontSize.md, fontWeight: fontWeight.medium, color: colors.textSecondary },
+  btnSecondaryText: { fontSize: fontSize.md, fontWeight: fontWeight.medium, color: colors.textPrimary },
   btnDisabled: { opacity: 0.4 },
 
   detailHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
